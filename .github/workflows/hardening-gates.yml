@@ -20,6 +20,9 @@ jobs:
           node-version: lts/*
           cache: npm
 
+      - name: Install ripgrep
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
       - name: Install dependencies
         run: npm ci
 
@@ -28,6 +31,9 @@ jobs:
 
       - name: Smoke tests
         run: npm run test
+
+      - name: Deployment config tests
+        run: npm run test:deployment
 
       - name: Hardening controls
         run: npm run test:hardening

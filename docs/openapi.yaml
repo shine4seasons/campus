@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: Campus Marketplace - selected authenticated operations
+  version: 1.0.0
+paths:
+  /api/products/{id}/status:
+    patch:
+      summary: Change listing visibility while signed in
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: {type: string, enum: [active, hidden]}
+      responses:
+        '200': {description: Listing updated}
+        default: {description: Invalid request, access denied or update failed}
+  /api/payments/{paymentId}/check:
+    get:
+      summary: Check a payment via SePay while signed in
+      parameters:
+        - {name: paymentId, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Payment check result}
+        '429': {description: Too many checks}
+        default: {description: Invalid request, access denied or payment check failed}

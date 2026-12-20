@@ -229,3 +229,15 @@ Do not include:
 - `.venv/`
 - log/cache/temp files
 - unnecessary large build files
+
+## Local verification
+
+Install Node.js LTS and ripgrep, then run:
+
+```sh
+npm ci
+npm run lint && npm test && npm run test:deployment
+npm run test:hardening && npm run test:security:lite && npm run test:security:ownership && npm run security-check
+```
+
+The empty FE-201 snapshot records zero matches for the three HTML APIs scanned in public/js and views. Review any new matches before updating the snapshot. The checks do not establish live payment behavior or production latency. See [selected API operations](docs/openapi.yaml) for listing visibility and payment checks.
